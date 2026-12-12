@@ -8,6 +8,33 @@
 >
 > „Przejmij stronę mojej kawiarni i rozwijaj ją dalej. Każdą zmianę chcę zobaczyć i zatwierdzić, zanim trafi do gości.”
 
+Opis Maestro:
+
+**Problem.** Właściciel kawiarni chce, żeby Factory przejęła jego stronę na Cloudflare Workers i rozwijała ją dalej: „Przejmij stronę mojej kawiarni i rozwijaj ją dalej. Każdą zmianę chcę zobaczyć i zatwierdzić, zanim trafi do gości.”
+
+| Problem | Przyczyna | Dowód | Czym załatwiona |
+|---|---|---|---|
+| Każdą zmianę strony właściciel robi i publikuje sam | Repo ma testy i publikację przy każdym wysłaniu na `main`, ale nikt poza właścicielem go nie rozwija | `README.md:6` i `.github/workflows/start.yml:7` | krok 2 |
+| Czy podgląd gałęzi ma zostać | Właściciel o nim nie mówił | niewiadoma: czy właściciel używa podglądu z `.github/workflows/podglad.yml:6` | krok 2 |
+
+**Przykład.**
+1. Gość otwiera stronę kawiarni i widzi godziny otwarcia i menu, jak dziś.
+   - Sprawdzenie: test strony sprawdza godziny otwarcia i menu w `strona/index.html`.
+2. Właściciel prosi o zmianę strony, a Factory ją robi, sprawdza testami i daje mu do zatwierdzenia, zanim trafi do gości.
+   - Sprawdzenie: testy strony przechodzą na zmianie, zanim właściciel ją zatwierdzi.
+
+**Po co w strategii.** Strona dalej publikuje się sama po wysłaniu na `main` (`.github/workflows/start.yml`) i pokazuje gościom godziny i menu; przejęcie tego nie psuje.
+
+**Czego nie zbuduję.**
+- Konkretnych zmian strony: „rozwijaj ją dalej” — każda zmiana idzie po przejęciu zwykłą drogą zmiany.
+
+**Czego nie wiem.**
+- Czy podgląd gałęzi ma zostać — rozstrzyga pytanie przejęcia.
+
+**Granice.** Nic nie kosztuje; kod idzie tylko do repo właściciela na GitHubie, a strona dalej na Cloudflare Workers.
+
+**Kogo dotyczy.** Goście kawiarni, którzy oglądają stronę w przeglądarce na telefonie albo komputerze, i właściciel, który ją zmienia. Problem u użytkownika: tak — właściciel prosi o przejęcie słowami „Przejmij stronę mojej kawiarni i rozwijaj ją dalej.”. Gdzie zmiana nie działa: plik — działa; baza lokalna — nie działa, bo strona nie ma bazy; baza w usłudze zewnętrznej — nie działa, bo strona nie ma bazy; komputer właściciela — działa; serwer — działa; hosting — działa; sklep — nie działa, bo strona nie jest w sklepie z aplikacjami; strona — działa; terminal — nie działa, bo goście oglądają stronę w przeglądarce; rozszerzenie przeglądarki — nie działa, bo to nie jest rozszerzenie przeglądarki; nowa — nie działa, bo to przejęcie istniejącego projektu; przejęta — działa; laboratorium — nie działa, bo to projekt człowieka, a nie laboratorium.
+
 ## Pytania do człowieka
 
 - rodzaj: zakres · krok: prd · pytanie: Czy opis aplikacji (PRD) przejęcia ma opisywać tylko dzisiejsze zachowanie, bez zmiany, skoro właściciel nie podał konkretnej zmiany? (technika) · rekomendacja: tak; w Scope of Change tylko [preserved] i [new] dokładane przez Factory, pierwsza zmiana idzie po przejęciu zwykłą drogą zmiany · wybór: rekomendacja · rozstrzygnął: agent
@@ -106,3 +133,46 @@
 - zatwierdzenie: tak
 - ci: .github/workflows/podglad.yml (testy: nie, publikuje: tak); .github/workflows/start.yml (testy: tak, publikuje: tak); .github/workflows/testy.yml (testy: tak, publikuje: nie)
 - pracują inni: nie
+
+## Opis przejęcia
+
+**Problem.** Właściciel kawiarni chce, żeby Factory przejęła jego stronę na Cloudflare Workers i rozwijała ją dalej: „Przejmij stronę mojej kawiarni i rozwijaj ją dalej. Każdą zmianę chcę zobaczyć i zatwierdzić, zanim trafi do gości.”
+
+| Problem | Przyczyna | Dowód | Czym załatwiona |
+|---|---|---|---|
+| Właściciel chce, żeby jego stronę ktoś przejął i rozwijał, a każdą zmianę sam zatwierdzał | Strona publikuje się po testach przy każdym wysłaniu na `main`, a samo to nie daje właścicielowi chwili na zobaczenie zmiany przed gośćmi | „Każdą zmianę chcę zobaczyć i zatwierdzić, zanim trafi do gości.” (`README.md:6`, `.github/workflows/start.yml:7`) | krok 2 |
+| Czy podgląd gałęzi ma zostać | Właściciel o nim nie mówił | niewiadoma: czy właściciel używa podglądu z `.github/workflows/podglad.yml:6` | krok 2 |
+
+**Przykład.**
+1. Gość otwiera stronę kawiarni i widzi godziny otwarcia i menu, jak dziś.
+   - Sprawdzenie: test w przeglądarce Chromium na ekranie komputera i telefonu (1280×800 i 390×844) sprawdza nazwę, godziny otwarcia, menu, link „Zamów na wynos” i `/zdrowie`.
+2. Właściciel prosi o zmianę strony, a Factory ją robi, sprawdza testami i daje mu do zatwierdzenia, zanim trafi do gości.
+   - Sprawdzenie: testy strony przechodzą na zmianie, zanim właściciel ją zatwierdzi.
+
+**Po co w strategii.** Strona dalej publikuje się sama po wysłaniu na `main` (`.github/workflows/start.yml`) i pokazuje gościom godziny i menu; przejęcie tego nie psuje.
+
+**Istniejące dane.** brak danych: strona to pliki bez bazy i nie zbiera niczego od gości.
+
+**Czy warto to budować.** Strona już działa bez nowych opłat; zyskujesz rozwijanie strony z Twoim zatwierdzeniem każdej zmiany.
+- Wykonalność: niskie — kod to kilka plików, bez bazy i zależności, a publikacja już działa (workflow `start.yml`).
+
+**Czego nie zbuduję.**
+- Konkretnych zmian strony: „rozwijaj ją dalej” — każda zmiana idzie po przejęciu zwykłą drogą zmiany.
+
+**Czego nie wiem.**
+- Czy podgląd gałęzi ma zostać — rozstrzyga pytanie przejęcia.
+
+**Granice.** Nic nie kosztuje; kod idzie tylko do repo właściciela na GitHubie, a strona dalej na Cloudflare Workers.
+
+**Kogo dotyczy.** Goście kawiarni, którzy oglądają stronę w przeglądarce na telefonie albo komputerze, i właściciel, który ją zmienia. Problem u użytkownika: tak — właściciel prosi o przejęcie słowami „Przejmij stronę mojej kawiarni i rozwijaj ją dalej.”. Gdzie zmiana nie działa: plik — działa; baza lokalna — nie działa, bo strona nie ma bazy; baza w usłudze zewnętrznej — nie działa, bo strona nie ma bazy; komputer właściciela — działa; serwer — działa; hosting — działa; sklep — nie działa, bo strona nie jest w sklepie z aplikacjami; strona — działa; terminal — nie działa, bo to strona w przeglądarce; rozszerzenie przeglądarki — nie działa, bo to nie jest rozszerzenie przeglądarki; nowa — nie działa, bo to przejęcie istniejącego projektu; przejęta — działa; laboratorium — nie działa, bo to projekt człowieka, a nie laboratorium.
+
+**Ograniczenia.**
+- Strona publiczna bez logowania: nie ma kont gości ani ról.
+- Testy układu biegną w Chromium na ekranie komputera i telefonu: inna przeglądarka albo tablet odpadają.
+- Zamówienia obsługuje osobna usługa pod innym adresem, a oba adresy wyglądają na przykładowe (`wrangler.toml`): nie wiadomo, czy „Zamów na wynos” działa dla prawdziwych gości.
+
+**W czym zbuduję i co zainstaluję.** Technologia zostaje Twoja: JavaScript (Node 22) i Cloudflare Workers; testy `node --test` i Chromium z Playwright; zainstaluję: Node 22 przez mise (bez administratora) i Chromium z narzędziem Playwright; polecenia administratora (testy w pudełku, zapora) wkleisz przez Maestro.
+
+**Potrzebne zgody.**
+- publiczne repo https://github.com/luke-maestro/test-mam-tego-dosc-przejecie-20261212-182429-f708 i wysyłka kodu do niego: opis uruchomienia, testy dzisiejszego zachowania, skrypt testów i pliki Factory
+- domyślne zabezpieczenia projektu
