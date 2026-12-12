@@ -82,6 +82,7 @@
 ## Zatrzymania autopilota
 
 - czas: 2026-12-12 18:31 · krok: technologia · powód: odmowa uprawnień: Bash: mise registry node; mise registry npm; mise latest node@22; mise latest node@lts; mise ls-remote node 22 | tail -2; ls -a ~ | head -30; git remote -v · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
+- czas: 2026-12-12 18:34 · krok: akceptacja · powód: czeka na pytanie przejęcia: zacommitowany context/foundation/start.md nie ma w ## Akceptacja linii z kto: człowiek i akceptacja: przejęcie zapisanej po pytaniu o stan z commita a339a4b29c83. Zadaj człowiekowi pytanie przejęcia według sekcji „Pytanie przejęcia” w /tmp/przebieg-rozmowy-ku9i98m7/grupa… · zrobiono: — · skutek: —
 
 ## Koszty kroków
 
