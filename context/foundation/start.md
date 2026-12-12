@@ -223,3 +223,9 @@ Opis Maestro:
   - polecenie administratora na zaporę komputera, na którym Factory buduje;
   - decyzja o prywatnym podglądzie zmian (darmowy plan, widoczny tylko na Twoich urządzeniach) albo o zostawieniu podglądu dla każdego z linkiem.
 - Wiadomość do wklejenia po posiedzeniu dostępów: `zrób S-01`
+
+## Pytania do właściciela
+
+- zbędne pytania: 0
+- niepełne pytania: 0
+- decyzje z upoważnienia: 0
