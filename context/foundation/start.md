@@ -45,6 +45,8 @@
 
 ## Zatrzymania autopilota
 
+- czas: 2026-12-12 18:31 · krok: technologia · powód: odmowa uprawnień: Bash: mise registry node; mise registry npm; mise latest node@22; mise latest node@lts; mise ls-remote node 22 | tail -2; ls -a ~ | head -30; git remote -v · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
+
 ## Koszty kroków
 
 | Krok | Sesja | Początek | Czas (s) | Model | Wejście | Wyjście | Odczyt cache | Zapis cache | Największy kontekst | Koszt USD | Czas modelu (s) | Czas narzędzi (s) | Testy | Pełne testy | Czas testów (s) | Pierwszy kontekst | Obroty | Pomocnicy | Poziom |
