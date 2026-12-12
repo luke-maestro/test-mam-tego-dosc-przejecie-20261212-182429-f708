@@ -133,6 +133,7 @@ Opis Maestro:
 - czas: 2026-12-12 18:34 · krok: akceptacja · powód: czeka na pytanie przejęcia: zacommitowany context/foundation/start.md nie ma w ## Akceptacja linii z kto: człowiek i akceptacja: przejęcie zapisanej po pytaniu o stan z commita a339a4b29c83. Zadaj człowiekowi pytanie przejęcia według sekcji „Pytanie przejęcia” w /tmp/przebieg-rozmowy-ku9i98m7/grupa… · zrobiono: — · skutek: —
 - czas: 2026-12-12 18:37 · krok: akceptacja · powód: czeka na pytanie przejęcia: zacommitowany context/foundation/start.md nie ma w ## Akceptacja linii z kto: człowiek i akceptacja: przejęcie zapisanej po pytaniu o stan z commita 6bef53c05d5e. Zadaj człowiekowi pytanie przejęcia według sekcji „Pytanie przejęcia” w /tmp/przebieg-rozmowy-ku9i98m7/grupa… · zrobiono: — · skutek: —
 - czas: 2026-12-12 18:37 · krok: akceptacja · powód: czeka na pytanie przejęcia: zacommitowany context/foundation/start.md nie ma w ## Akceptacja linii z kto: człowiek i akceptacja: przejęcie zapisanej po pytaniu o stan z commita 0e5b39d3a1a7. Zadaj człowiekowi pytanie przejęcia według sekcji „Pytanie przejęcia” w /tmp/przebieg-rozmowy-ku9i98m7/grupa… · zrobiono: — · skutek: —
+- czas: 2026-12-12 18:43 · krok: lista · powód: lista końcowa czeka na sesję: zacommitowany context/foundation/start.md nie ma sekcji ## Lista końcowa. Pokaż człowiekowi listę końcową według sekcji „Lista końcowa” w /tmp/przebieg-rozmowy-ku9i98m7/grupa-1/kopia/docs/start-projektu.md, zapisz ją w nowej sekcji ## Lista końcowa na końcu context/fou… · zrobiono: — · skutek: —
 
 ## Koszty kroków
 
