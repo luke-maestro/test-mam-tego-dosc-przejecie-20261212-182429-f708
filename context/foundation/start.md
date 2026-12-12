@@ -15,8 +15,13 @@
 - rodzaj: kryterium · krok: prd · pytanie: Czy podgląd gałęzi z adresem do testów ma osobny krok scenariusza? (technika) · rekomendacja: nie, jest częścią kroku „Zamów na wynos” (adres z ustawienia produkcji i podglądu), żeby nie dublować sprawdzenia · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: technologia · pytanie: Którą wersję Node zapisać w mise.toml, skoro workflow CI używa 22, a komputer ma 26? (technika) · rekomendacja: 22, bo to wersja, na której strona jest dziś wdrażana i testowana; plik zawiera tylko node, bo npm przychodzi razem z Node i projekt nie podaje jego wersji · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: technologia · pytanie: Czy brak typów i luźne konwencje tras mają zatrzymać przejęcie albo zmienić technologię? (technika) · rekomendacja: nie, werdykt ready-with-compensation; technologia właściciela zostaje, a luki wyrównują dwa pliki zasad zapisane w stack-assessment.md i testy każdej nowej trasy · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: kryterium · krok: przygotowanie-posiedzenia · pytanie: Czy krok 5 „Zamów na wynos” sprawdzać na żywo jako ścieżkę zamowienie, skoro usługa zamówień nie ma klucza ani konta? (technika) · rekomendacja: tak, bez żadnego dostępu (brakuje: nic): Factory klika link na działającej aplikacji testowej i sprawdza adres przekierowania; do usługi nie idą żadne dane, koszt 0 zł; plik sprawdzenia-dostepow.json ma pusty spis dostępów, bo nie ma klucza do sprawdzenia · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: kryterium · krok: przygotowanie-posiedzenia · pytanie: Czy krok 6 (`/zdrowie`) i kroki 1–4 sprawdzać w Chromium w obu rozdzielczościach, skoro scenariusz ma tylko 6 kroków? (technika) · rekomendacja: tak, wszystkie 6 kroków w 1280×800 i 390×844, bo aplikacja ma ekrany, a przy 6 krokach to nie jest duża aplikacja · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: przygotowanie-posiedzenia · pytanie: Co zrobić z brakiem programu kontenerów (testy w przeglądarce biegną w kontenerze), skoro Wymagania komputera zakładały samą przeglądarkę z pierwszego kawałka? (technika) · rekomendacja: zapisać jeden punkt z poleceniem roota, które instaluje program kontenerów przez Maestro przed pierwszym kawałkiem; przeglądarki i obrazu nie pobierać przed akceptacją · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
+
+- brak
 
 ## Wymagania komputera
 
@@ -33,9 +38,40 @@
 
 ## Sprawdzalność scenariusza
 
+- krok 1: test w przeglądarce Chromium w 1280×800 i 390×844 · powód: nagłówek i hasło są na ekranie; Factory sprawdza widoczność i brak przewijania w poziomie w obu rozdzielczościach
+- krok 2: test w przeglądarce Chromium w 1280×800 i 390×844 · powód: sekcja godzin z obiema liniami jest na ekranie
+- krok 3: test w przeglądarce Chromium w 1280×800 i 390×844 · powód: cztery pozycje menu z cenami są na ekranie
+- krok 4: test w przeglądarce Chromium w 1280×800 i 390×844 · powód: link „Zamów na wynos” ma być widoczny i klikalny w obu układach
+- krok 5: test w przeglądarce Chromium w 1280×800 i 390×844 na atrapie adresu zamówień (na żywo: ścieżka zamowienie) · powód: usługa zamówień jest osobną usługą z zewnątrz, więc test z atrapą zostaje, a Factory sprawdza ten krok też na działającej aplikacji testowej
+- krok 6: test w przeglądarce Chromium w 1280×800 i 390×844 · powód: adres `/zdrowie` pokazuje samo „ok”, bez przewijania w poziomie
+
+## Ścieżki na żywo
+
+- zamowienie: kroki 5 · usługi: usługa zamówień (osobna usługa pod adresem z ustawienia, bez klucza i bez konta) · sprawdzenie: Factory uruchamia aplikację testową (lokalny podgląd Workera z ustawieniem adresu zamówień), w Chromium w 1280×800 i 390×844 klika „Zamów na wynos”, przechwytuje przekierowanie i porównuje adres docelowy z adresem z ustawienia; do usługi nie wchodzi, a jedno zapytanie bez danych pod ten adres tylko informuje, czy usługa odpowiada (brak odpowiedzi to znana luka D-001, nie błąd kroku) · stan końcowy: kliknięcie prowadzi do przekierowania 302 pod adres zamówień z ustawienia, a wynik sprawdzenia podaje, czy usługa pod tym adresem odpowiada · dane: do usługi zamówień nie trafiają żadne dane gościa ani właściciela; przeglądarka testowa dostaje tylko adres przekierowania, a jedno zapytanie informacyjne nie niesie danych · brakuje: nic
+
 ## Sprawdzenia przed posiedzeniem
 
+- prywatny podgląd: sprawdzone `command -v tailscale` (brak programu, więc `tailscale status --json` i `tailscale debug prefs` nie dało się uruchomić) · wynik: niespełnione
+- zapora: sprawdzone `ufw status` (komunikat „ufw: not found”), `/etc/ufw/ufw.conf` i `/etc/default/ufw` (oba nie istnieją), więc zapory nie ma · wynik: niespełnione
+- próba: brak
+- testy w przeglądarce: Chromium sterowany z kodu (tech-stack.md nie podaje narzędzia; wprowadza je pierwszy kawałek), obraz kontenera Playwright od Microsoftu (ok. 2 GB na dysku, rozmiar z pamięci, niesprawdzony w rejestrze; na dysku jest 64 GB wolnego), program kontenerów podman · sprawdzone `command -v podman docker nerdctl` i `ls /usr/bin` (żadnego programu kontenerów, więc nie ma też takiego bez roota), `command -v chromium` (brak) · wynik: niespełnione
+
 ## Do decyzji na posiedzeniu
+
+- Sprawdzanie strony w przeglądarce przed każdą zmianą
+  - Opis: żeby Factory mogła sprawdzić, że gość widzi na stronie nazwę, godziny, menu i link „Zamów na wynos” zarówno na komputerze, jak i na telefonie, zanim zmiana trafi do Ciebie do zatwierdzenia, na komputerze Factory potrzebny jest program do uruchamiania takich sprawdzeń w zamkniętym pudełku. Dziś go tam nie ma. Przeglądarkę i resztę pobierze pierwszy kawałek po Twojej akceptacji; przed nią nic się nie instaluje. Pobranie zajmie ok. 2 GB miejsca, a każdy kawałek będzie trwał o kilka minut dłużej.
+  - Rekomendacja: jedno polecenie administratora, które wkleisz przez Maestro w terminalu Hostingera: `apt-get update && apt-get install -y podman` (program kontenerów podman; narzędzie testów to Chromium z Playwright, obraz kontenera Playwright od Microsoftu, ok. 2 GB).
+  - Pytanie: Czy wklejasz to polecenie przez Maestro przed pierwszym kawałkiem? Odpowiedz: „Wklejam polecenie administratora” albo „Nie wklejam, testy w przeglądarce zostaną niesprawdzone”.
+- Jak będziesz oglądać aplikację w trakcie budowy
+  - Possible access to your sensitive data
+  - Factory może mieć dostęp do Twoich danych na Twoich urządzeniach przez czas budowy, gdy są w jednej sieci z komputerem Factory.
+  - Opis: dziś podgląd każdej zmiany na stronie kawiarni (np. nowej godziny otwarcia) otwiera się dla każdego, kto ma link. Żeby oglądać zmiany tylko Ty, na swoim telefonie i komputerze, zanim trafią do gości, proponuję prywatną sieć między Twoimi urządzeniami a komputerem Factory (darmowy plan; podgląd widoczny tylko na Twoich urządzeniach, pod innym adresem niż strona dla gości). Komputera Factory dziś w takiej sieci nie ma. Twoje urządzenia są w jednej sieci z komputerem Factory przez całą budowę, a reguła w panelu tej sieci blokuje komputerowi Factory połączenia do nich, co Factory sama sprawdza. Posiedzenie dostępów poprowadzi Cię przez kroki: zakładasz konto w tej usłudze, dajesz Maestro klucz do jej panelu, uruchamiasz jako administrator instalację i logowanie komputera, na którym Factory buduje, i logujesz swój telefon i komputer w tej samej sieci. Włączenie bezpiecznego połączenia, wyłączenie wygasania klucza komputera i regułę blokującą robi Maestro kluczem od Ciebie. Do tego zgoda, żeby nazwa komputera i sieci trafiła do publicznego rejestru certyfikatów, który każdy może przeczytać.
+  - Rekomendacja: przyjąć prywatny podgląd przez Tailscale (darmowy plan); komputer Factory loguje się z operatorem konta z wyniku `id -un` (tu: root).
+  - Pytanie: Czy chcesz oglądać zmiany w prywatnej sieci i zgadzasz się na wpis nazwy w publicznym rejestrze certyfikatów? Odpowiedz: „Tak, prywatny podgląd i zgoda na wpis w rejestrze” albo „Nie, zostaje podgląd dla każdego z linkiem”.
+- Zapora komputera, na którym Factory buduje
+  - Opis: na komputerze, na którym Factory buduje stronę kawiarni, nie ma zapory. Gdyby pomocnicza usługa budowanej aplikacji (np. lokalny podgląd strony przed publikacją) słuchała na wszystkich adresach, byłaby widoczna z internetu, więc ktoś obcy mógłby zobaczyć niezatwierdzoną wersję strony.
+  - Rekomendacja: jedno polecenie administratora, które wkleisz przez Maestro w terminalu Hostingera: `apt-get install -y ufw && ufw default deny incoming && ufw default allow outgoing && ufw allow "$(sshd -T | awk '/^port /{print $2; exit}')"/tcp && ufw --force enable`; polecenie samo bierze port SSH z sshd -T w chwili wklejenia, także z plików /etc/ssh/sshd_config.d/, a przy pustym wyniku kończy się błędem, zanim włączy zaporę, więc nie odetnie SSH.
+  - Pytanie: Czy wklejasz to polecenie przez Maestro przed pierwszym kawałkiem? Odpowiedz: „Wklejam polecenie zapory” albo „Nie wklejam, zostaję bez zapory”.
 
 ## Wdrożenie projektu
 
@@ -53,6 +89,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | prd | 9cd8ee7b-2fbc-43a4-8f84-5693f0499820 | 2026-12-12T18:28:25+00:00 | 87 | claude-sonnet-5-5 | 17 | 12539 | 367534 | 46221 | 54437 | 0.3471 | 86 | 1 | 0 | 0 | 0 | 29178 | 14 | 0 | high |
 | technologia | 93d86932-0551-4b17-9cf0-72372f635f80 | 2026-12-12T18:30:00+00:00 | 98 | claude-sonnet-5-5 | 17 | 13617 | 663639 | 83705 | 93834 | 0.5374 | 97 | 2 | 0 | 0 | 0 | 31539 | 31 | 0 | high |
+| przygotowanie-posiedzenia | df7e5aa8-e701-4f83-a251-de653e15caf5 | 2026-12-12T18:31:51+00:00 | 174 | claude-sonnet-5-5 | 30 | 23424 | 838668 | 78806 | 88935 | 0.6334 | 172 | 2 | 0 | 0 | 0 | 31394 | 18 | 0 | high |
 
 ## Pierwszy kawałek
 
