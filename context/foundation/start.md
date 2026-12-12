@@ -205,3 +205,21 @@ Opis Maestro:
 **Potrzebne zgody.**
 - publiczne repo https://github.com/luke-maestro/test-mam-tego-dosc-przejecie-20261212-182429-f708 i wysyłka kodu do niego: opis uruchomienia, testy dzisiejszego zachowania, skrypt testów i pliki Factory
 - domyślne zabezpieczenia projektu
+
+## Lista końcowa
+
+- Technologia: JavaScript na Cloudflare Workers, strona z plików HTML i CSS; zostaje Twoja.
+- Stan projektu: strona się uruchamia, a jej 3 testy przechodzą (polecenie sprawdzające `npm test` w kontenerze projektu: kod 0); testów w przeglądarce i testu przekierowania „Zamów na wynos” dziś nie ma, doda je pierwszy kawałek.
+- Roadmapa: 1 kawałek, S-01 „testy dzisiejszego zachowania i opis uruchomienia”, polecany jako pierwszy (`testy-dzisiejszego-zachowania`).
+- Pytania rozstrzygnięte przez agenta, które właściciel zobaczy: brak (15 decyzji technicznych zostaje w `## Pytania do człowieka`).
+- Czas i koszt kroków: 6 kroków z modelem, łącznie ok. 9,7 min i 2,68 USD.
+- Repo: https://github.com/luke-maestro/test-mam-tego-dosc-przejecie-20261212-182429-f708; pliki Factory czekają w pull requeście startu https://github.com/luke-maestro/test-mam-tego-dosc-przejecie-20261212-182429-f708/pull/1 na scalenie przez właściciela repozytorium.
+- Prośba z wiadomości przejęcia: rozwijać stronę dalej, bez wskazanej zmiany („rozwijaj ją dalej”); każdą zmianę właściciel zatwierdza przed gośćmi
+- Podgląd: brak, bo przejęcie bez przystosowania nie uruchomiło strony na danych testowych, a w projekcie nie ma `## Uruchomienie lokalne` (stan z `context/foundation/health-check.md`: strona to pliki bez bazy)
+- Czego nie będzie: przystosowania projektu do automatycznego scalania i publikowania przez Factory: główna wersja wymaga zatwierdzenia przez inną osobę (`## Przystosowanie`: zatwierdzanie), więc każdą zmianę Factory przygotuje do Twojego zatwierdzenia i nie wyśle jej na główną wersję sama; ustawienia projektu, publikacja i jego automatyczne sprawdzenia zostają bez zmian
+- Żeby cała roadmapa poszła bez ciebie, przygotuj:
+  - nic z pól „Potrzebuje” roadmapy (S-01: nic);
+  - polecenie administratora na program do testów w przeglądarce (S-01), które wkleisz przez Maestro w terminalu Hostingera;
+  - polecenie administratora na zaporę komputera, na którym Factory buduje;
+  - decyzja o prywatnym podglądzie zmian (darmowy plan, widoczny tylko na Twoich urządzeniach) albo o zostawieniu podglądu dla każdego z linkiem.
+- Wiadomość do wklejenia po posiedzeniu dostępów: `zrób S-01`
